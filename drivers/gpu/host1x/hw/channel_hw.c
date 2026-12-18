@@ -187,7 +187,8 @@ static void host1x_channel_set_streamid(struct host1x_channel *channel)
 #endif
 }
 
-static void host1x_enable_gather_filter(struct host1x_channel *ch)
+static void host1x_enable_gather_filter(struct host1x_channel *ch,
+					struct host1x_job *job)
 {
 #if HOST1X_HW >= 6
 	struct host1x *host = dev_get_drvdata(ch->dev->parent);
@@ -203,7 +204,8 @@ static void host1x_enable_gather_filter(struct host1x_channel *ch)
 		host, val, HOST1X_HV_CH_KERNEL_FILTER_GBUFFER(ch->id / 32));
 #elif HOST1X_HW >= 4
 	host1x_ch_writel(ch,
-			 HOST1X_CHANNEL_CHANNELCTRL_KERNEL_FILTER_GBUFFER(1),
+			 HOST1X_CHANNEL_CHANNELCTRL_KERNEL_FILTER_GBUFFER(
+				!job->unfiltered_gathers),
 			 HOST1X_CHANNEL_CHANNELCTRL);
 #endif
 }
@@ -305,7 +307,7 @@ static int channel_submit(struct host1x_job *job)
 		return err;
 
 	host1x_channel_set_streamid(ch);
-	host1x_enable_gather_filter(ch);
+	host1x_enable_gather_filter(ch, job);
 	host1x_hw_syncpt_assign_to_channel(host, sp, ch);
 
 	/* begin a CDMA submit */

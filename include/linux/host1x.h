@@ -334,6 +334,12 @@ struct host1x_job {
 	/* Add a channel wait for previous ops to complete */
 	bool serialize;
 
+	/*
+	 * Let the job's gathers change class. This lets the submitter reach
+	 * every host1x client, and host1x itself.
+	 */
+	bool unfiltered_gathers;
+
 	/* Fast-forward syncpoint increments on job timeout */
 	bool syncpt_recovery;
 
