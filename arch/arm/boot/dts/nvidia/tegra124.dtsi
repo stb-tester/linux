@@ -193,6 +193,19 @@
 			iommus = <&mc TEGRA_SWGROUP_VIC>;
 		};
 
+		msenc@544c0000 {
+			compatible = "nvidia,tegra124-msenc";
+			reg = <0x0 0x544c0000 0x0 0x00040000>;
+			interrupts = <GIC_SPI 68 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&tegra_car TEGRA124_CLK_MSENC>;
+			clock-names = "msenc";
+			resets = <&tegra_car 91>;
+			reset-names = "msenc";
+
+			iommus = <&mc TEGRA_SWGROUP_MSENC>;
+			status = "disabled";
+		};
+
 		dsib: dsi@54400000 {
 			compatible = "nvidia,tegra124-dsi";
 			reg = <0x0 0x54400000 0x0 0x00040000>;

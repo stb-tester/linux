@@ -55,6 +55,15 @@
 	};
 
 	host1x@50000000 {
+		/* Driven by L4T's userspace through nvhost, not by tegra-drm */
+		vic@54340000 {
+			compatible = "nvidia,tegra124-vic-l4t";
+		};
+
+		msenc@544c0000 {
+			status = "okay";
+		};
+
 		hdmi@54280000 {
 			status = "okay";
 
