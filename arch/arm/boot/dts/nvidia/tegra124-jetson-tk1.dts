@@ -79,9 +79,12 @@
 
 	gpu@57000000 {
 		/*
-		 * Node left disabled on purpose - the bootloader will enable
-		 * it after having set the VPR up
+		 * Driven by L4T's nvgpu, for its userspace's CUDA, not by
+		 * nouveau.
 		 */
+		compatible = "nvidia,tegra124-gk20a";
+		status = "okay";
+
 		vdd-supply = <&vdd_gpu>;
 	};
 
