@@ -1142,6 +1142,8 @@ static int clk_pllu_enable(struct clk_hw *hw)
 
 	if (!clk_pll_is_enabled(hw))
 		_clk_pll_enable(hw);
+	else
+		clk_pll_enable_lock(pll);
 
 	ret = clk_pll_wait_for_lock(pll);
 	if (ret < 0)
@@ -1770,6 +1772,8 @@ static int clk_pllu_tegra114_enable(struct clk_hw *hw)
 
 	if (!clk_pll_is_enabled(hw))
 		_clk_pll_enable(hw);
+	else
+		clk_pll_enable_lock(pll);
 
 	ret = clk_pll_wait_for_lock(pll);
 	if (ret < 0)
