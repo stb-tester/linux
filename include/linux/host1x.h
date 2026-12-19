@@ -68,6 +68,8 @@ static inline void host1x_bo_cache_destroy(struct host1x_bo_cache *cache)
  * @late_exit: host1x client late tear down code
  * @suspend: host1x client suspend code
  * @resume: host1x client resume code
+ * @timeout: a job of this client timed out and is about to be cancelled; the
+ *	channel is stopped. Called from a worker with the channel locked.
  */
 struct host1x_client_ops {
 	int (*early_init)(struct host1x_client *client);
@@ -76,6 +78,7 @@ struct host1x_client_ops {
 	int (*late_exit)(struct host1x_client *client);
 	int (*suspend)(struct host1x_client *client);
 	int (*resume)(struct host1x_client *client);
+	void (*timeout)(struct host1x_client *client);
 };
 
 /**

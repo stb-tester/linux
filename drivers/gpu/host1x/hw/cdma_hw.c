@@ -331,6 +331,13 @@ static void cdma_timeout_handler(struct work_struct *work)
 	/* stop HW, resetting channel/module */
 	host1x_hw_cdma_freeze(host1x, cdma);
 
+	/*
+	 * The engine may still be working on the job, whose buffers are
+	 * released below.
+	 */
+	if (cdma->timeout.client->ops && cdma->timeout.client->ops->timeout)
+		cdma->timeout.client->ops->timeout(cdma->timeout.client);
+
 	/* release any held MLOCK */
 	timeout_release_mlock(cdma);
 
